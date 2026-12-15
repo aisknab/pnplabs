@@ -550,6 +550,30 @@ function renderUpdateArticle(entry) {
     + `      </article>`;
 }
 
+// An editorial research note is not a milestone, a correction, or an Atom entry.
+function renderDecemberResearchNote(progress) {
+  const snapshot = historyProgressSnapshot(progress, "PNP-FORMAL-RECONSTRUCTION-STATUS-2026-10-18-284", "December research note");
+  return `    <section class="section compact" id="research-2026-12-16" aria-labelledby="research-title">
+      <div class="card">
+        <div class="section-label"><time datetime="2026-12-16">16 December 2026</time> · Research note, not an earned milestone</div>
+        <h2 id="research-title">When a whole group of switches can act like one</h2>
+        <p>Imagine a light that starts off and flips every time it receives a signal. One signal turns it on. A second turns it off again. So finding two routes to the light does not tell you which switches to use.</p>
+        <p><strong>What we found:</strong> Sometimes a group of switches has many wires leading out, but all those wires carry the same yes-or-no information. When all the signals that matter line up this way, a single switch can stand in for the whole group. We can shrink the problem without changing the answer.</p>
+        <p>That lets us do more than check a proposed answer. In the kind of network we studied, we can find a working set without trying every combination. We try removing one switch at a time. If a solution is still possible, we leave that switch out. If the network has a solution, the switches left at the end give us one.</p>
+        <p><strong>Why this matters for P versus NP:</strong> A central question is whether every problem whose answers are easy to check is also easy to solve. Here the links work both ways, and no switch connects to itself. We have not shown how to handle every problem this way. Neither P = NP nor P ≠ NP follows from these results.</p>
+        <p><a href="https://github.com/aisknab/pnplabs/blob/main/docs/research-2026-12-16.md">Read the argument, worked examples and limits</a> · <a href="status.html#proof-progress">See the formal proof tracker</a></p>
+        <div class="update-current-metrics"><strong>Formal record at the time of this note (M284, unchanged)</strong>
+          <ul>
+            <li>Formal artefact coverage: ${snapshot.formalArtefactCoverageEarnedRows} of ${snapshot.formalArtefactCoverageTotalRows} current scoped publication rows earned</li>
+            <li>Risk-weighted proof completion estimate: ${snapshot.riskWeightedProofCompletionPercent}%</li>
+            <li>Uncertainty range: ${snapshot.uncertaintyLowPercent}% to ${snapshot.uncertaintyHighPercent}%</li>
+            <li>Global gates closed: ${snapshot.globalGatesClosed} of ${snapshot.globalGatesAvailable}</li>
+          </ul>
+        </div>
+      </div>
+    </section>`;
+}
+
 function renderUpdatesHtml(model) {
   const articles = orderedUpdates(model).map(renderUpdateArticle).join("\n\n");
 
@@ -578,6 +602,7 @@ function renderUpdatesHtml(model) {
     + `      <div class="feed-box" aria-labelledby="feed-heading"><div><strong id="feed-heading">Use an RSS or Atom reader</strong><p>Your reader checks this address for new milestones. No email address or PNP Labs account is needed.</p><code id="feed-url">https://pnplabs.com.au/updates.xml</code></div><button class="btn secondary" type="button" data-copy="#feed-url">Copy feed address</button></div>\n`
     + `      <div class="hero-actions"><a class="btn primary" href="updates.xml" type="application/atom+xml">Open the update feed</a><a class="btn secondary" href="status.html">View formal status</a></div>\n`
     + `    </section>\n`
+    + `${renderDecemberResearchNote(model.proofProgress)}\n`
     + `    <section class="section compact proof-progress-section" aria-labelledby="proof-progress-heading">\n${renderProofProgressDashboard(model.proofProgress)}\n    </section>\n`
     + `    <section class="section compact" aria-label="Progress and milestone update history"><div class="faq-list">\n${renderProgressBaselineUpdate(model.proofProgress)}\n\n${articles}\n    </div></section>\n`
     + `  </main>\n`

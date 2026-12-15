@@ -96,6 +96,35 @@ test("current updates cover every milestone earned after the exact 39-milestone 
   assert.equal(model.entries[0].source.tree, index.latestEarnedMilestoneSourceTree);
 });
 
+test("the December note is research only and preserves its original proof snapshot", async () => {
+  const [data, status, index] = await fixtures();
+  const model = validateUpdatesModel(data, status, index);
+  const id = "research-2026-12-16";
+  const coordinate = "PNP-FORMAL-RECONSTRUCTION-STATUS-2026-10-18-284";
+  const row = model.proofProgress.history.find((entry) => entry.asOfCoordinate === coordinate);
+  const html = renderUpdatesHtml(model);
+  const start = html.indexOf(`id="${id}"`);
+  assert.ok(start > 0 && start === html.lastIndexOf(`id="${id}"`));
+  const note = html.slice(start, html.indexOf("</section>", start));
+  assert.match(note, /Research note, not an earned milestone/u);
+  assert.match(note, /one switch|single switch/u);
+  assert.match(note, /links work both ways/u);
+  assert.match(note, /Neither P = NP nor P ≠ NP follows/u);
+  assert.doesNotMatch(note, /data-milestone-id|data-update-kind|earned milestone \d/u);
+  assert.ok(!renderAtomFeed(model).includes(id));
+  assert.ok(!model.entries.some((entry) => entry.id === id));
+  assert.ok(note.includes(`Formal artefact coverage: ${row.formalArtefactCoverage.earnedRows} of ${row.formalArtefactCoverage.totalRows}`));
+  assert.ok(note.includes(`Risk-weighted proof completion estimate: ${row.riskWeightedProofCompletionPercent}%`));
+  assert.ok(note.includes(`Uncertainty range: ${row.uncertaintyLowPercent}% to ${row.uncertaintyHighPercent}%`));
+  assert.ok(note.includes(`Global gates closed: ${row.globalGatesClosed} of ${row.globalGatesAvailable}`));
+  const doc = `docs/${id}.md`;
+  assert.ok(note.includes(`https://github.com/aisknab/pnplabs/blob/main/${doc}`));
+  assert.match(await readFile(path.join(repositoryRoot, doc), "utf8"), /Scope and evidence/u);
+  assert.ok((await readFile(path.join(repositoryRoot, "index.html"), "utf8")).includes(`href="updates.html#${id}"`));
+  model.proofProgress.history = model.proofProgress.history.filter((entry) => entry !== row);
+  assert.throws(() => renderUpdatesHtml(model), /December research note: source coordinate is absent/u);
+});
+
 test("HTML puts two plain-language paragraphs before one collapsed source-derived technical dropdown", async () => {
   const [data, status, index] = await fixtures();
   const model = validateUpdatesModel(data, status, index);
