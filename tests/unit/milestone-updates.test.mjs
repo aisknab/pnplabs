@@ -107,6 +107,8 @@ test("the December note is research only and preserves its original proof snapsh
   assert.ok(start > 0 && start === html.lastIndexOf(`id="${id}"`));
   const note = html.slice(start, html.indexOf("</section>", start));
   assert.match(note, /Research note, not an earned milestone/u);
+  assert.match(note, /one switch|single switch/u);
+  assert.match(note, /links work both ways/u);
   assert.match(note, /Neither P = NP nor P ≠ NP follows/u);
   assert.doesNotMatch(note, /data-milestone-id|data-update-kind|earned milestone \d/u);
   assert.ok(!renderAtomFeed(model).includes(id));

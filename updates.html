@@ -31,10 +31,11 @@
     <section class="section compact" id="research-2026-12-16" aria-labelledby="research-title">
       <div class="card">
         <div class="section-label"><time datetime="2026-12-16">16 December 2026</time> · Research note, not an earned milestone</div>
-        <h2 id="research-title">When can we find the right choices without trying them all?</h2>
-        <p>Imagine a network of switches where two signals arriving together cancel. A path from one switch to another is not enough to tell us whether a signal will get through. We need to find a set of switches that works together.</p>
-        <p>For a restricted problem where every link works both ways and no switch links to itself, we found a way to shrink groups of switches whose connections to the rest carry just one independent signal. We can then decide whether a working set exists and recover one. The method agreed with exhaustive search on every such network of up to five switches, for every input and output pattern.</p>
-        <p><strong>What remains open:</strong> We have no proof that every Boolean satisfiability problem can be put in this form efficiently. A three-switch example shows why a related shortcut fails for one-way links. Neither P = NP nor P ≠ NP follows from these results.</p>
+        <h2 id="research-title">When a whole group of switches can act like one</h2>
+        <p>Imagine a light that starts off and flips every time it receives a signal. One signal turns it on. A second turns it off again. So finding two routes to the light does not tell you which switches to use.</p>
+        <p><strong>What we found:</strong> Sometimes a group of switches has many wires leading out, but all those wires carry the same yes-or-no information. When all the signals that matter line up this way, a single switch can stand in for the whole group. We can shrink the problem without changing the answer.</p>
+        <p>That lets us do more than check a proposed answer. In the kind of network we studied, we can find a working set without trying every combination. We try removing one switch at a time. If a solution is still possible, we leave that switch out. If the network has a solution, the switches left at the end give us one.</p>
+        <p><strong>Why this matters for P versus NP:</strong> A central question is whether every problem whose answers are easy to check is also easy to solve. Here the links work both ways, and no switch connects to itself. We have not shown how to handle every problem this way. Neither P = NP nor P ≠ NP follows from these results.</p>
         <p><a href="https://github.com/aisknab/pnplabs/blob/main/docs/research-2026-12-16.md">Read the argument, worked examples and limits</a> · <a href="status.html#proof-progress">See the formal proof tracker</a></p>
         <div class="update-current-metrics"><strong>Formal record at the time of this note (M284, unchanged)</strong>
           <ul>
