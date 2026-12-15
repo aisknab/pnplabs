@@ -550,6 +550,29 @@ function renderUpdateArticle(entry) {
     + `      </article>`;
 }
 
+// An editorial research note is not a milestone, a correction, or an Atom entry.
+function renderDecemberResearchNote(progress) {
+  const snapshot = historyProgressSnapshot(progress, "PNP-FORMAL-RECONSTRUCTION-STATUS-2026-10-18-284", "December research note");
+  return `    <section class="section compact" id="research-2026-12-16" aria-labelledby="research-title">
+      <div class="card">
+        <div class="section-label"><time datetime="2026-12-16">16 December 2026</time> · Research note, not an earned milestone</div>
+        <h2 id="research-title">When can we find the right choices without trying them all?</h2>
+        <p>Imagine a network of switches where two signals arriving together cancel. A path from one switch to another is not enough to tell us whether a signal will get through. We need to find a set of switches that works together.</p>
+        <p>For a restricted problem where every link works both ways and no switch links to itself, we found a way to shrink groups of switches whose connections to the rest carry just one independent signal. We can then decide whether a working set exists and recover one. The method agreed with exhaustive search on every such network of up to five switches, for every input and output pattern.</p>
+        <p><strong>What remains open:</strong> We have no proof that every Boolean satisfiability problem can be put in this form efficiently. A three-switch example shows why a related shortcut fails for one-way links. Neither P = NP nor P ≠ NP follows from these results.</p>
+        <p><a href="https://github.com/aisknab/pnplabs/blob/main/docs/research-2026-12-16.md">Read the argument, worked examples and limits</a> · <a href="status.html#proof-progress">See the formal proof tracker</a></p>
+        <div class="update-current-metrics"><strong>Formal record at the time of this note (M284, unchanged)</strong>
+          <ul>
+            <li>Formal artefact coverage: ${snapshot.formalArtefactCoverageEarnedRows} of ${snapshot.formalArtefactCoverageTotalRows} current scoped publication rows earned</li>
+            <li>Risk-weighted proof completion estimate: ${snapshot.riskWeightedProofCompletionPercent}%</li>
+            <li>Uncertainty range: ${snapshot.uncertaintyLowPercent}% to ${snapshot.uncertaintyHighPercent}%</li>
+            <li>Global gates closed: ${snapshot.globalGatesClosed} of ${snapshot.globalGatesAvailable}</li>
+          </ul>
+        </div>
+      </div>
+    </section>`;
+}
+
 function renderUpdatesHtml(model) {
   const articles = orderedUpdates(model).map(renderUpdateArticle).join("\n\n");
 
@@ -578,6 +601,7 @@ function renderUpdatesHtml(model) {
     + `      <div class="feed-box" aria-labelledby="feed-heading"><div><strong id="feed-heading">Use an RSS or Atom reader</strong><p>Your reader checks this address for new milestones. No email address or PNP Labs account is needed.</p><code id="feed-url">https://pnplabs.com.au/updates.xml</code></div><button class="btn secondary" type="button" data-copy="#feed-url">Copy feed address</button></div>\n`
     + `      <div class="hero-actions"><a class="btn primary" href="updates.xml" type="application/atom+xml">Open the update feed</a><a class="btn secondary" href="status.html">View formal status</a></div>\n`
     + `    </section>\n`
+    + `${renderDecemberResearchNote(model.proofProgress)}\n`
     + `    <section class="section compact proof-progress-section" aria-labelledby="proof-progress-heading">\n${renderProofProgressDashboard(model.proofProgress)}\n    </section>\n`
     + `    <section class="section compact" aria-label="Progress and milestone update history"><div class="faq-list">\n${renderProgressBaselineUpdate(model.proofProgress)}\n\n${articles}\n    </div></section>\n`
     + `  </main>\n`
