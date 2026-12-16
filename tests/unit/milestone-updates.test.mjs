@@ -212,8 +212,8 @@ test("progress SVG is deterministic, accessible, themed, and free of active cont
   const svg = renderProgressSvg(validateUpdatesModel(data, status, index));
   assert.match(svg, /role="img" aria-labelledby="proof-progress-title proof-progress-desc"/u);
   assert.match(svg, new RegExp(`Risk-weighted proof completion estimate: ${canonicalProgress.proofCompletion.percent} percent`, 'u'));
-  assert.match(svg, /#6f193c/u);
-  assert.match(svg, /#168b87/u);
+  assert.match(svg, /#101724/u);
+  assert.match(svg, /#59edd7/u);
   assert.match(svg, new RegExp(`${canonicalProgress.proofCompletion.percent}% ESTIMATE`, 'u'));
   assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/u);
   assert.doesNotMatch(

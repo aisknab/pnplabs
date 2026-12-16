@@ -39,6 +39,7 @@ test('every public HTML page offers one consistent audience-first navigation and
   const htmlPaths = PUBLIC_ROOT_PATHS.filter((relativePath) => relativePath.endsWith('.html'));
   const expectedNavigation = [
     ['index.html', 'Overview'],
+    ['index.html#guide', 'Proof guide'],
     ['updates.html', 'Updates'],
     ['faq.html', 'FAQ'],
     ['status.html', 'Formal status'],
@@ -47,6 +48,8 @@ test('every public HTML page offers one consistent audience-first navigation and
 
   for (const relativePath of htmlPaths) {
     const html = await read(relativePath);
+    assert.ok(html.includes('href="assets/lab.css"'), relativePath);
+    assert.ok(html.includes('type="module" src="assets/guide.js"'), relativePath);
     const navStart = html.indexOf('<nav id="nav"');
     const navEnd = html.indexOf('</nav>', navStart);
     assert.ok(navStart >= 0 && navEnd > navStart, `${relativePath}: main navigation`);
@@ -172,7 +175,8 @@ test('updates expose a provider-free feed and two clearly separated progress met
   assert.match(home, /This is evidence-ledger coverage, not proof completion/u);
   assert.equal((home.match(/>Inspect the tracker<\/a>/gu) || []).length, 1);
   assert.doesNotMatch(home, /proof-progress-section/u);
-  assert.match(css, /\.home-hero \.artifact-grid \{\s*grid-template-columns: minmax\(0, 880px\) minmax\(250px, 292px\)/u);
+  assert.match(home, /class="lab-section evidence-layout"/u);
+  assert.match(await read("assets/lab.css"), /\.evidence-layout \{\s*display: grid; grid-template-columns: minmax\(/u);
   assert.match(css, new RegExp(`\\.proof-tape-graphic \\{\\s*--proof-progress: ${progress.percent}%;\\s*--proof-progress-low: ${progress.uncertaintyLowPercent}%;\\s*--proof-progress-high: ${progress.uncertaintyHighPercent}%;`, 'u'));
   assert.match(minCss, new RegExp(`\\.proof-tape-graphic\\{--proof-progress:${progress.percent}%;--proof-progress-low:${progress.uncertaintyLowPercent}%;--proof-progress-high:${progress.uncertaintyHighPercent}%`, 'u'));
   assert.match(updates, new RegExp(`Superseded scoped-row/editorial estimate at publication:<\/strong> ${historicalProgress}%`, 'u'));

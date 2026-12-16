@@ -5,6 +5,7 @@
   "start_url": "/",
   "display": "standalone",
   "icons": [
+    { "src": "pnp-labs-mark.svg", "sizes": "any", "type": "image/svg+xml" },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
@@ -16,6 +17,6 @@
       "type": "image/png"
     }
   ],
-  "background_color": "#f5f6f7",
-  "theme_color": "#f5f6f7"
+  "background_color": "#080c14",
+  "theme_color": "#080c14"
 }

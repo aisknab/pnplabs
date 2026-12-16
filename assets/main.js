@@ -29135,7 +29135,19 @@ async function loadFormalPublication() {
   }
 }
 
-loadFormalPublication();
+// The overview's static disclosure already contains the conservative record.
+// Fetch the full inventory only on demand there. Pages with a live ledger still
+// validate immediately, and an unavailable or mismatched mirror fails closed.
+const boundaryDisclosure = document.querySelector('details[data-formal-status-root]');
+if (boundaryDisclosure && !boundaryDisclosure.open && !document.querySelector('[data-formal-milestones], [data-formal-inventory-counts]')) {
+  boundaryDisclosure.addEventListener('toggle', function onBoundaryOpen() {
+    if (!boundaryDisclosure.open) return;
+    boundaryDisclosure.removeEventListener('toggle', onBoundaryOpen);
+    loadFormalPublication();
+  });
+} else {
+  loadFormalPublication();
+}
 
 globalThis.PNPFormalPublication = Object.freeze({
   STATUS_COORDINATE,

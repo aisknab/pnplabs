@@ -470,21 +470,21 @@ function renderProgressSvg(model) {
   const uncertaintyWidth = trackWidth * (high - low) / 100;
   const gridLines = Array.from({ length: 21 }, (_, index) => {
     const x = trackX + trackWidth * index / 20;
-    return `  <path d="M${x} 112v52" stroke="#f8f1e8" stroke-width="2" opacity="0.82"/>`;
+    return `  <path d="M${x} 112v52" stroke="#101724" stroke-width="2" opacity="0.82"/>`;
   }).join("\n");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-labelledby="proof-progress-title proof-progress-desc">\n`
     + `  <title id="proof-progress-title">Risk-weighted proof completion estimate: ${percent} percent</title>\n`
     + `  <desc id="proof-progress-desc">A conservative estimate of proof burden retired, with a current uncertainty range from ${low} to ${high} percent. It is not a probability of correctness, confidence that P equals NP, or a time estimate.</desc>\n`
-    + `  <rect width="960" height="240" rx="28" fill="#f8f1e8"/>\n`
-    + `  <path d="M36 52h888" stroke="#6f193c" stroke-width="2" opacity="0.22"/>\n`
-    + `  <text x="72" y="84" fill="#371124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" font-weight="700">RISK-WEIGHTED PROOF COMPLETION</text>\n`
-    + `  <rect x="${trackX}" y="112" width="${trackWidth}" height="52" rx="8" fill="#6f193c"/>\n`
-    + `  <rect x="${uncertaintyX}" y="106" width="${uncertaintyWidth}" height="64" rx="8" fill="#e3a72f" opacity="0.62"/>\n`
-    + `  <rect x="${trackX}" y="112" width="${fillWidth}" height="52" rx="8" fill="#168b87"/>\n`
+    + `  <rect width="960" height="240" rx="28" fill="#101724"/>\n`
+    + `  <path d="M36 52h888" stroke="#92baff" stroke-width="2" opacity="0.22"/>\n`
+    + `  <text x="72" y="84" fill="#f7f9ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="23" font-weight="700">RISK-WEIGHTED PROOF COMPLETION</text>\n`
+    + `  <rect x="${trackX}" y="112" width="${trackWidth}" height="52" rx="8" fill="#37475e"/>\n`
+    + `  <rect x="${uncertaintyX}" y="106" width="${uncertaintyWidth}" height="64" rx="8" fill="#ffcb8e" opacity="0.62"/>\n`
+    + `  <rect x="${trackX}" y="112" width="${fillWidth}" height="52" rx="8" fill="#59edd7"/>\n`
     + `${gridLines}\n`
-    + `  <path d="M${headX} 101l11 11-11 11-11-11z" fill="#e3a72f" stroke="#371124" stroke-width="3"/>\n`
-    + `  <text x="72" y="207" fill="#6f193c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="800">${percent}% ESTIMATE</text>\n`
-    + `  <text x="888" y="205" text-anchor="end" fill="#5d4b54" font-family="system-ui, sans-serif" font-size="16">uncertainty ${low}% to ${high}% · may decrease</text>\n`
+    + `  <path d="M${headX} 101l11 11-11 11-11-11z" fill="#ffcb8e" stroke="#f7f9ff" stroke-width="3"/>\n`
+    + `  <text x="72" y="207" fill="#59edd7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="800">${percent}% ESTIMATE</text>\n`
+    + `  <text x="888" y="205" text-anchor="end" fill="#abb8ce" font-family="system-ui, sans-serif" font-size="16">uncertainty ${low}% to ${high}% · may decrease</text>\n`
     + `</svg>\n`;
 }
 
@@ -583,28 +583,28 @@ function renderUpdatesHtml(model) {
     + `  <meta name="description" content="Plain-language updates for earned formal milestones and separately evidenced corrections.">\n`
     + `  <link rel="canonical" href="${BASE_URL}/updates.html">\n`
     + `  <link rel="alternate" type="application/atom+xml" title="PNP Labs milestone updates" href="${BASE_URL}/updates.xml">\n`
-    + `  <meta name="theme-color" content="#f5f6f7">\n`
-    + `  <link rel="icon" href="assets/icon-192.png" type="image/png">\n`
+    + `  <meta name="theme-color" content="#080c14">\n`
+    + `  <link rel="icon" href="assets/pnp-labs-mark.svg" type="image/svg+xml">\n`
     + `  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">\n`
     + `  <link rel="manifest" href="assets/site.webmanifest">\n`
-    + `  <link rel="stylesheet" href="assets/styles.min.css">\n</head>\n<body>\n`
+    + `  <link rel="stylesheet" href="assets/styles.min.css">\n  <link rel="stylesheet" href="assets/lab.css">\n  <script type="module" src="assets/guide.js"></script>\n</head>\n<body>\n`
     + `  <a class="skip-link" href="#main">Skip to content</a>\n`
     + `  <header class="site-header"><div class="nav-wrap">\n`
-    + `    <a class="brand" href="index.html" aria-label="PNP Labs home"><span class="brand-mark"><img src="assets/icon-192.png" alt="" width="52" height="52"></span><span class="brand-text"><strong>PNP Labs</strong><span>formal reconstruction</span></span></a>\n`
-    + `    <nav id="nav" class="nav-links" data-nav aria-label="Main navigation"><a href="index.html">Overview</a><a class="active" aria-current="page" href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="status.html">Formal status</a><a href="review.html">Technical review</a></nav>\n`
+    + `    <a class="brand" href="index.html" aria-label="PNP Labs home"><span class="brand-mark"><img src="assets/pnp-labs-mark.svg" alt="" width="52" height="52"></span><span class="brand-text"><strong>PNP Labs</strong><span>formal reconstruction</span></span></a>\n`
+    + `    <nav id="nav" class="nav-links" data-nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="index.html#guide">Proof guide</a><a class="active" aria-current="page" href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="status.html">Formal status</a><a href="review.html">Technical review</a></nav>\n`
     + `    <div class="header-cta"><a class="btn secondary small" href="review.html#contact">Contact</a></div>\n`
     + `    <button class="menu-btn" data-menu type="button" aria-expanded="false" aria-controls="nav">Menu</button>\n`
     + `  </div></header>\n`
     + `  <main id="main">\n`
-    + `    <section class="page-hero updates-hero"><span class="eyebrow">Follow verified progress</span><h1>Follow verified milestones and corrections.</h1>\n`
-    + `      <p class="lede">Every update begins in everyday language and assumes no mathematics background. Open its technical details only when you want the exact Lean scope, theorem pins, and limits.</p>\n`
+    + `    <section class="page-hero updates-hero"><span class="eyebrow">Research journal</span><h1>Milestones and corrections</h1>\n`
+    + `      <p class="lede">Every update begins in everyday language and assumes no mathematics background. Open its technical details only when you want the exact Lean scope, theorem pins, and limits.</p><a class="jump-link" href="#history">Browse the archive ↓</a>\n`
     + `      <p class="small">Milestones first published in one batch share a publication timestamp. Each retains its original formal-history coordinate and progress snapshot; the cited source is the batch's reviewed proof snapshot. Corrections are labelled separately and do not count as earned milestones.</p>\n`
-    + `      <div class="feed-box" aria-labelledby="feed-heading"><div><strong id="feed-heading">Use an RSS or Atom reader</strong><p>Your reader checks this address for new milestones. No email address or PNP Labs account is needed.</p><code id="feed-url">https://pnplabs.com.au/updates.xml</code></div><button class="btn secondary" type="button" data-copy="#feed-url">Copy feed address</button></div>\n`
-    + `      <div class="hero-actions"><a class="btn primary" href="updates.xml" type="application/atom+xml">Open the update feed</a><a class="btn secondary" href="status.html">View formal status</a></div>\n`
+    + `      <details class="subscribe"><summary>Subscribe by RSS or Atom</summary><div class="feed-box" aria-labelledby="feed-heading"><div><strong id="feed-heading">Use an RSS or Atom reader</strong><p>Your reader checks this address for new milestones. No email address or PNP Labs account is needed.</p><code id="feed-url">https://pnplabs.com.au/updates.xml</code></div><button class="btn secondary" type="button" data-copy="#feed-url">Copy feed address</button></div>\n`
+    + `      <div class="hero-actions"><a class="btn primary" href="updates.xml" type="application/atom+xml">Open the update feed</a><a class="btn secondary" href="status.html">View formal status</a></div></details>\n`
     + `    </section>\n`
     + `${renderDecemberResearchNote(model.proofProgress)}\n`
-    + `    <section class="section compact proof-progress-section" aria-labelledby="proof-progress-heading">\n${renderProofProgressDashboard(model.proofProgress)}\n    </section>\n`
-    + `    <section class="section compact" aria-label="Progress and milestone update history"><div class="faq-list">\n${renderProgressBaselineUpdate(model.proofProgress)}\n\n${articles}\n    </div></section>\n`
+    + `    <details class="context-panel"><summary>See the current proof tracker</summary><section class="section compact proof-progress-section" aria-labelledby="proof-progress-heading">\n${renderProofProgressDashboard(model.proofProgress)}\n    </section></details>\n`
+    + `    <section class="section compact" id="history" aria-label="Progress and milestone update history"><div class="faq-list">\n${renderProgressBaselineUpdate(model.proofProgress)}\n\n${articles}\n    </div></section>\n`
     + `  </main>\n`
     + `  <footer class="site-footer"><div class="footer-wrap"><div><a class="brand" href="index.html"><span class="brand-text"><strong>PNP Labs</strong><span>formal reconstruction in progress</span></span></a><p>The repository does not currently establish P = NP.</p></div><nav class="footer-links" aria-label="Footer"><a href="index.html">Overview</a><a href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="status.html">Formal status</a><a href="review.html">Technical review</a><a href="updates.xml" type="application/atom+xml">RSS/Atom feed</a><a href="review.html#contact">Contact</a></nav></div></footer>\n`
     + `  <script src="assets/main.js" defer></script>\n</body>\n</html>\n`;

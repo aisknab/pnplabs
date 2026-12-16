@@ -7,26 +7,28 @@
   <meta name="description" content="Plain-language updates for earned formal milestones and separately evidenced corrections.">
   <link rel="canonical" href="https://pnplabs.com.au/updates.html">
   <link rel="alternate" type="application/atom+xml" title="PNP Labs milestone updates" href="https://pnplabs.com.au/updates.xml">
-  <meta name="theme-color" content="#f5f6f7">
-  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <meta name="theme-color" content="#080c14">
+  <link rel="icon" href="assets/pnp-labs-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="assets/site.webmanifest">
   <link rel="stylesheet" href="assets/styles.min.css">
+  <link rel="stylesheet" href="assets/lab.css">
+  <script type="module" src="assets/guide.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="nav-wrap">
-    <a class="brand" href="index.html" aria-label="PNP Labs home"><span class="brand-mark"><img src="assets/icon-192.png" alt="" width="52" height="52"></span><span class="brand-text"><strong>PNP Labs</strong><span>formal reconstruction</span></span></a>
-    <nav id="nav" class="nav-links" data-nav aria-label="Main navigation"><a href="index.html">Overview</a><a class="active" aria-current="page" href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="status.html">Formal status</a><a href="review.html">Technical review</a></nav>
+    <a class="brand" href="index.html" aria-label="PNP Labs home"><span class="brand-mark"><img src="assets/pnp-labs-mark.svg" alt="" width="52" height="52"></span><span class="brand-text"><strong>PNP Labs</strong><span>formal reconstruction</span></span></a>
+    <nav id="nav" class="nav-links" data-nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="index.html#guide">Proof guide</a><a class="active" aria-current="page" href="updates.html">Updates</a><a href="faq.html">FAQ</a><a href="status.html">Formal status</a><a href="review.html">Technical review</a></nav>
     <div class="header-cta"><a class="btn secondary small" href="review.html#contact">Contact</a></div>
     <button class="menu-btn" data-menu type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div></header>
   <main id="main">
-    <section class="page-hero updates-hero"><span class="eyebrow">Follow verified progress</span><h1>Follow verified milestones and corrections.</h1>
-      <p class="lede">Every update begins in everyday language and assumes no mathematics background. Open its technical details only when you want the exact Lean scope, theorem pins, and limits.</p>
+    <section class="page-hero updates-hero"><span class="eyebrow">Research journal</span><h1>Milestones and corrections</h1>
+      <p class="lede">Every update begins in everyday language and assumes no mathematics background. Open its technical details only when you want the exact Lean scope, theorem pins, and limits.</p><a class="jump-link" href="#history">Browse the archive ↓</a>
       <p class="small">Milestones first published in one batch share a publication timestamp. Each retains its original formal-history coordinate and progress snapshot; the cited source is the batch's reviewed proof snapshot. Corrections are labelled separately and do not count as earned milestones.</p>
-      <div class="feed-box" aria-labelledby="feed-heading"><div><strong id="feed-heading">Use an RSS or Atom reader</strong><p>Your reader checks this address for new milestones. No email address or PNP Labs account is needed.</p><code id="feed-url">https://pnplabs.com.au/updates.xml</code></div><button class="btn secondary" type="button" data-copy="#feed-url">Copy feed address</button></div>
-      <div class="hero-actions"><a class="btn primary" href="updates.xml" type="application/atom+xml">Open the update feed</a><a class="btn secondary" href="status.html">View formal status</a></div>
+      <details class="subscribe"><summary>Subscribe by RSS or Atom</summary><div class="feed-box" aria-labelledby="feed-heading"><div><strong id="feed-heading">Use an RSS or Atom reader</strong><p>Your reader checks this address for new milestones. No email address or PNP Labs account is needed.</p><code id="feed-url">https://pnplabs.com.au/updates.xml</code></div><button class="btn secondary" type="button" data-copy="#feed-url">Copy feed address</button></div>
+      <div class="hero-actions"><a class="btn primary" href="updates.xml" type="application/atom+xml">Open the update feed</a><a class="btn secondary" href="status.html">View formal status</a></div></details>
     </section>
     <section class="section compact" id="research-2026-12-16" aria-labelledby="research-title">
       <div class="card">
@@ -47,7 +49,7 @@
         </div>
       </div>
     </section>
-    <section class="section compact proof-progress-section" aria-labelledby="proof-progress-heading">
+    <details class="context-panel"><summary>See the current proof tracker</summary><section class="section compact proof-progress-section" aria-labelledby="proof-progress-heading">
       <div class="proof-progress-dashboard" data-proof-progress-model="fixed-risk-weighted-checkpoints-v0" data-proof-progress-coordinate="PNP-FORMAL-RECONSTRUCTION-STATUS-2026-10-18-284">
         <article class="card proof-progress-primary">
           <span class="eyebrow">Fixed-weight model v0</span>
@@ -87,8 +89,8 @@
           <p>Project-specific axioms remaining: <strong>0</strong><br>Root theorem <code>PNP.Main.p_eq_np</code>: <strong>absent</strong><br>Publication gate: <strong>false</strong></p>
         </article>
       </div>
-    </section>
-    <section class="section compact" aria-label="Progress and milestone update history"><div class="faq-list">
+    </section></details>
+    <section class="section compact" id="history" aria-label="Progress and milestone update history"><div class="faq-list">
       <article class="card progress-baseline-update" id="proof-progress-model-v0-baseline" data-progress-baseline="PNP-FORMAL-RECONSTRUCTION-STATUS-2026-08-23-184">
         <div class="section-label">Progress model v0 baseline</div>
         <h2>Separate evidence coverage from proof completion</h2>

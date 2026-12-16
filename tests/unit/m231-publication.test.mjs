@@ -216,13 +216,16 @@ test('current reviewer copy avoids duplicated inventory counts and obsolete comp
 test('status metadata is generated from the canonical coordinate and evidence ledger', () => {
   const model = { coordinate: progress.asOfCoordinate, formalArtefactCoverage: progress.formalArtefactCoverage };
   const headline = '<h2>0 scoped milestones earned; 1 global milestones unearned</h2>';
-  const source = '<span class="eyebrow">Formal status · 2000-01-01</span> Show all 1 formal milestone records ' + headline;
+  const total = '<strong data-ledger-total>Old coverage</strong>';
+  const source = total + '<span class="eyebrow">Formal status · 2000-01-01</span> Show all 1 formal milestone records ' + headline;
   const rendered = replaceStatusLedgerMetadata(source, model);
   assert.ok(rendered.includes(progress.asOfCoordinate.match(/\d{4}-\d{2}-\d{2}/u)[0]));
+  assert.ok(rendered.includes('<strong data-ledger-total>Formal artefact coverage: ' + model.formalArtefactCoverage.earnedRows
+    + ' of ' + model.formalArtefactCoverage.totalRows + ' scoped rows earned.</strong>'));
   assert.ok(rendered.includes('Show all ' + progress.formalArtefactCoverage.totalRows + ' formal milestone records'));
   assert.ok(rendered.includes('<h2>' + progress.formalArtefactCoverage.earnedRows + ' scoped milestones earned; ' + (progress.formalArtefactCoverage.totalRows - progress.formalArtefactCoverage.earnedRows) + ' global milestones unearned</h2>'));
   assert.equal(replaceStatusLedgerMetadata(rendered, model), rendered);
-  for (const invalid of [source + source, source + headline, source.replace(headline, ''), source.replace('Show all 1 formal milestone records', ''), source.replace('<span class="eyebrow">', '<span>')]) {
+  for (const invalid of [source + source, source + total, source.replace(total, ''), source + headline, source.replace(headline, ''), source.replace('Show all 1 formal milestone records', ''), source.replace('<span class="eyebrow">', '<span>')]) {
     assert.throws(() => replaceStatusLedgerMetadata(invalid, model), /exactly one/);
   }
   assert.throws(() => replaceStatusLedgerMetadata(source, { ...model, coordinate: 'invalid' }), /invalid canonical/);
