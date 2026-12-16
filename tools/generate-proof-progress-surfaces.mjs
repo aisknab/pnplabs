@@ -125,6 +125,8 @@ function replaceStatusLedgerMetadata(source, model) {
   const fields = [
     [/<span class="eyebrow">Formal status · \d{4}-\d{2}-\d{2}<\/span>/gu,
       '<span class="eyebrow">Formal status · ' + date + '</span>'],
+    [/<strong data-ledger-total>[^<]*<\/strong>/gu,
+      '<strong data-ledger-total>Formal artefact coverage: ' + earned + ' of ' + rows + ' scoped rows earned.</strong>'],
     [/Show all \d+ formal milestone records/gu,
       'Show all ' + rows + ' formal milestone records'],
     [/<h2>\d+ scoped milestones earned; \d+ global milestones unearned<\/h2>/gu,

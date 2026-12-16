@@ -22,7 +22,7 @@ function replaceOne(source, pattern, rendered, label) {
 }
 
 export const CURRENT_SOURCE_PIN_PAGES = Object.freeze([
-  'README.md', 'verify.html', 'docs/terminology_crosswalk.md',
+  'README.md', 'verify.html', 'docs/terminology_crosswalk.md', 'assets/public-source-links.js',
 ]);
 
 // Only current reproduction/link regions are rewritten; historical coordinates are preserved.
@@ -40,6 +40,9 @@ export function currentSourcePinOutputs(sources, index) {
         /```bash\ngit clone https:\/\/github\.com\/aisknab\/pnp\.git\ncd pnp\ngit checkout [0-9a-f]{40}\n(?:npm ci\n)?(?=npm run formal:progress\n)/gu,
         '```bash\ngit clone https://github.com/aisknab/pnp.git\ncd pnp\ngit checkout ' + commit + '\n',
         file + ': current reproduction checkout');
+    } else if (file === 'assets/public-source-links.js') {
+      source = replaceOne(source, /const currentCommit = '[0-9a-f]{40}';/gu,
+        "const currentCommit = '" + commit + "';", file + ': source link commit');
     } else if (file === 'verify.html') {
       source = replaceOne(source, /<tr data-current-source>[\s\S]*?<\/tr>/gu,
         '<tr data-current-source><td><strong>Current public source</strong></td><td>'

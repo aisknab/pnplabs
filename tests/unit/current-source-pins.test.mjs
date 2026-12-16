@@ -9,6 +9,7 @@ const historical = 'Historical source: https://github.com/aisknab/pnp/tree/' + h
 const commands = 'npm run formal:progress\nnpm run formal:inventory:check\nnpm run validate\nnpm run report:check';
 function fixture() {
   return new Map([
+    ['assets/public-source-links.js', "const currentCommit = '" + oldCommit + "';\n" + historical],
     ['README.md', '```bash\ngit clone https://github.com/aisknab/pnp.git\ncd pnp\ngit checkout '
       + oldCommit + '\nnpm ci\n' + commands + '\n```\n' + historical],
     ['verify.html', '<tr data-current-source><td>Current public source</td><td>' + oldCommit + '</td></tr>\n'
@@ -30,7 +31,7 @@ test('current source pins follow the release index and preserve history and comm
     assert.ok(!text.includes(oldCommit), file);
     assert.ok(text.endsWith(historical), file + ': preserve historical installs and source pins');
     assert.equal((text.match(/npm ci/gu) ?? []).length, 1, file + ': remove only the current obsolete install');
-    if (file !== 'docs/terminology_crosswalk.md') assert.ok(text.includes(commands), file);
+    if (file === 'README.md' || file === 'verify.html') assert.ok(text.includes(commands), file);
   }
   assert.equal((outputs.get('verify.html').match(new RegExp(currentCommit, 'gu')) ?? []).length, 3);
   assert.deepEqual(currentSourcePinOutputs(outputs, index), outputs, 'generation must be idempotent');
@@ -48,6 +49,7 @@ test('invalid release coordinates and missing current pages fail closed', () => 
 
 test('missing or duplicated current pin regions fail closed', () => {
   for (const [file, pattern] of [
+    ['assets/public-source-links.js', /const currentCommit = '[0-9a-f]{40}';/u],
     ['README.md', /```bash\ngit clone[\s\S]*?npm run formal:progress\n/u],
     ['verify.html', /<tr data-current-source>[\s\S]*?<\/tr>/u],
     ['verify.html', /<pre id="regen-code">[\s\S]*?npm run formal:progress\n/u],

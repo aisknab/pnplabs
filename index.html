@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PNP Labs | P versus NP formal reconstruction</title>
-  <meta name="description" content="PNP Labs is reconstructing its P versus NP route in Lean. The target theorem is not currently established.">
+  <meta name="description" content="Explore P versus NP through animated examples. See which results Lean has checked and why a general solution is still open.">
   <link rel="canonical" href="https://pnplabs.com.au/">
   <link rel="alternate" type="application/atom+xml" title="PNP Labs milestone updates" href="https://pnplabs.com.au/updates.xml">
-  <meta name="theme-color" content="#f5f6f7">
+  <meta name="theme-color" content="#080c14">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PNP Labs | P versus NP formal reconstruction">
   <meta property="og:description" content="Formal reconstruction is in progress. The repository does not currently establish P = NP.">
@@ -19,13 +19,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://pnplabs.com.au/assets/linkedin/banner.png">
   <meta name="twitter:image:alt" content="PNP Labs formal reconstruction project">
-  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="icon" href="assets/pnp-labs-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="assets/site.webmanifest">
-  <style id="critical-css">:root{--page:#f5f6f7;--paper:#fff;--ink:#181b20;--ink-strong:#0d1117;--ink-muted:#56616f;--line:#d6dbe1;--line-strong:#aeb7c2;--accent:#7a1f2b;--accent-dark:#54131d;--accent-2:#0f5f73;--accent-3:#9b6a1e;--success:#2f6846;--code-bg:#151a21;--code-text:#f0f3f6;--radius-lg:8px;--radius-md:6px;--max:1220px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",Times,serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--sans);color:var(--ink);background:linear-gradient(90deg,rgba(13,17,23,.035) 1px,transparent 1px),linear-gradient(180deg,#fbfbfc 0,var(--page) 36rem);background-size:80px 80px,auto;min-height:100vh}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}.skip-link{position:absolute;left:-999px;top:0;background:var(--paper);color:var(--ink-strong);padding:.7rem 1rem;z-index:99;border:1px solid var(--line)}.skip-link:focus{left:1rem;top:1rem}.site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav-wrap{max-width:var(--max);margin:0 auto;padding:.86rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem}.brand{display:inline-flex;align-items:center;gap:.76rem;min-width:max-content}.brand-mark{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;background:transparent;border:0;box-shadow:0 8px 22px rgba(13,17,23,.14);overflow:hidden}.brand-mark img{width:52px;height:52px;display:block}.brand-text strong{display:block;color:var(--ink-strong);font-family:var(--serif);font-size:1.12rem;font-weight:700;line-height:1}.brand-text span{display:block;color:var(--ink-muted);font-size:.8rem;letter-spacing:.01em;margin-top:.18rem}.nav-links{display:flex;align-items:center;gap:.18rem}.nav-links a{color:#3e4651;padding:.58rem .64rem;border-radius:var(--radius-md);font-size:.93rem;border-bottom:2px solid transparent}.nav-links a.active{color:var(--ink-strong);border-bottom-color:var(--accent);background:#f0f2f5}.header-cta{display:flex;align-items:center;gap:.55rem}.menu-btn{display:none}.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid transparent;font-weight:700;cursor:pointer;font-size:.94rem;font-family:inherit}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn.secondary,.btn.ghost{background:var(--paper);border-color:var(--line-strong);color:var(--ink-strong)}.btn.small{min-height:34px;padding:.48rem .7rem;font-size:.86rem}.progress{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:60;width:0}.hero,.page-hero{max-width:var(--max);margin:0 auto;padding:5.2rem 1.25rem 4.4rem;color:var(--ink)}.page-hero h1{font-size:3.7rem;max-width:970px}.eyebrow{display:inline-flex;align-items:center;gap:.65rem;color:var(--accent);font-size:.84rem;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";width:2.4rem;height:2px;background:var(--accent)}h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:0}h1,h2{font-family:var(--serif);color:var(--ink-strong);font-weight:700}h1{font-size:4.15rem;max-width:860px;margin-top:1.1rem}h2{font-size:2.3rem}h3{font-size:1.17rem;color:var(--ink-strong);font-weight:760}p{line-height:1.72}.lede{color:var(--ink-muted);font-size:1.18rem;line-height:1.68;max-width:820px;margin:1.15rem 0 0}.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.65rem}.hero.artifact-hero{max-width:none;padding:0;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(13,17,23,.045) 1px,transparent 1px),linear-gradient(180deg,#fbfbfc 0,#f1f3f5 100%);background-size:80px 80px,auto}.artifact-wrap{max-width:var(--max);margin:0 auto;padding:2.25rem 1.25rem}.release-strip{position:relative;display:grid;grid-template-columns:1.15fr .72fr 1.45fr;border-top:2px solid var(--ink-strong);border-bottom:1px solid var(--line);background:rgba(255,255,255,.72);margin-bottom:1.65rem;box-shadow:inset 4px 0 0 var(--accent-2)}.release-strip div{position:relative;min-width:0;padding:.66rem .9rem .66rem 1.85rem;border-right:1px solid var(--line)}.release-strip div:last-child{border-right:0}.release-strip div:nth-child(2){padding-left:.9rem}.release-strip div:before{content:"";position:absolute;left:.88rem;top:.96rem;width:.48rem;height:.48rem;background:var(--paper);border:1px solid var(--accent-2)}.release-strip div:nth-child(2):before{display:none}.release-strip div:nth-child(3):before{border-color:var(--accent)}.release-strip span{display:block;color:var(--accent);font-size:.72rem;font-weight:840;letter-spacing:.03em;text-transform:uppercase}.release-strip strong,.release-strip code{display:block;color:var(--ink-strong);margin-top:.28rem;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}.release-strip code{font-family:var(--mono);color:#38414c}.accept-state{display:inline-flex!important;align-items:center;gap:.45rem;color:var(--success)!important}.accept-state:before{content:"";width:.58rem;height:.58rem;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(47,104,70,.12);flex:0 0 auto}.artifact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);gap:2.75rem;align-items:start}.artifact-copy h1{font-size:3.58rem;max-width:810px}.artifact-copy .lede{max-width:770px}.checker-trace{display:inline-grid;grid-template-columns:repeat(3,max-content);align-items:center;margin-top:1rem;border:1px solid var(--line-strong);border-left:4px solid var(--accent-2);background:rgba(255,255,255,.76);color:var(--ink-strong);font-family:var(--mono);font-size:.82rem;box-shadow:0 10px 28px rgba(20,28,38,.06)}.checker-trace span,.checker-trace strong{position:relative;display:inline-flex;align-items:center;min-height:2.55rem;padding:.55rem 1.65rem .55rem .8rem;white-space:nowrap}.checker-trace span:after{content:">";position:absolute;right:.62rem;color:var(--accent);font-weight:800}.checker-trace strong{color:var(--success);background:rgba(47,104,70,.08);font-weight:820;padding-right:.9rem}.checker-trace strong:before{content:"";width:.52rem;height:.52rem;border-radius:50%;background:var(--success);margin-right:.42rem;box-shadow:0 0 0 4px rgba(47,104,70,.12);flex:0 0 auto}.boundary-panel{position:relative;margin-top:1.2rem;background:var(--code-bg);color:var(--code-text);border:1px solid #303844;border-top:4px solid var(--accent-2);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 18px 46px rgba(16,22,31,.12)}.boundary-panel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:repeating-linear-gradient(to bottom,var(--accent-2) 0,var(--accent-2) 10px,transparent 10px,transparent 16px);opacity:.95}.boundary-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.66rem .9rem .66rem 1.05rem;border-bottom:1px solid #303844;background:#111720}.boundary-head span{color:#b9c2ce;font-size:.77rem;font-weight:820;letter-spacing:.04em;text-transform:uppercase}.boundary-head strong{color:#d8f1df;background:rgba(47,104,70,.28);border:1px solid rgba(147,196,161,.34);border-radius:999px;padding:.28rem .56rem;font-size:.75rem;text-transform:uppercase}.boundary-panel pre{margin:0;padding:.88rem .9rem 1rem 1.05rem;font-family:var(--mono);font-size:.98rem;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}.boundary-ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #303844;background:#10151d}.boundary-ledger div{min-width:0;padding:.6rem .78rem;border-right:1px solid #303844}.boundary-ledger div:last-child{border-right:0}.boundary-ledger span{display:block;color:#93a0af;font-size:.72rem;font-weight:800;text-transform:uppercase}.boundary-ledger strong{display:block;color:#f4f7fa;font-size:.88rem;margin-top:.22rem;line-height:1.35}.review-note{max-width:760px;margin:.85rem 0 0;padding-left:1rem;border-left:4px solid var(--accent-3);color:#38414c}.review-note strong{color:var(--ink-strong)}.artifact-preview{min-width:0}.report-preview{position:relative;display:block;width:min(100%,305px);margin-left:auto;color:inherit}.report-preview img{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--line-strong);box-shadow:0 18px 50px rgba(20,28,38,.16)}.stamp{position:absolute;right:-.45rem;top:1.45rem;transform:rotate(7deg);display:inline-grid;place-items:center;width:6.2rem;height:3.9rem;border:2px solid var(--accent);color:var(--accent);background:rgba(255,255,255,.9);font-family:var(--mono);font-size:.74rem;font-weight:800;line-height:1.18;text-transform:uppercase;text-align:center}.artifact-meta{width:min(100%,305px);margin:.85rem 0 0 auto;border-top:2px solid var(--ink-strong);border-bottom:1px solid var(--line);background:rgba(255,255,255,.76);padding:.82rem 0 0}.artifact-meta h2{font-family:var(--sans);font-size:.9rem;font-weight:840;text-transform:uppercase;padding:0 .9rem .45rem}.artifact-meta p{margin:0;border-top:1px solid var(--line);padding:.58rem .9rem .72rem;color:var(--ink-muted);font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}.shell{background:var(--page);color:var(--ink);border-top:1px solid var(--line)}.section{max-width:var(--max);margin:0 auto;padding:4.2rem 1.25rem}.section.compact{padding:2.7rem 1.25rem}.section-label{color:var(--accent);text-transform:uppercase;font-size:.76rem;font-weight:840;margin-bottom:.82rem}@media(max-width:980px){.artifact-grid,.grid.three,.grid.two,.callout,.impact-footer,.audit-queue,.proof-pipeline,.review-lanes,.seal-console-head,.seal-console-grid{grid-template-columns:1fr}.artifact-copy h1{font-size:3.25rem}.release-strip{grid-template-columns:1fr 1fr}.release-strip div:nth-child(2){border-right:0}.release-strip div:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}.boundary-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}.boundary-ledger div:nth-child(2){border-right:0}.artifact-preview{display:grid;grid-template-columns:minmax(160px,230px) minmax(0,1fr);gap:1.25rem;align-items:start}.report-preview,.artifact-meta{width:100%;margin:0}.header-cta{display:none}h1{font-size:3.35rem}.page-hero h1{font-size:3.05rem}}@media(max-width:760px){body{background:linear-gradient(90deg,rgba(13,17,23,.028) 1px,transparent 1px),linear-gradient(180deg,#fbfbfc 0,var(--page) 28rem);background-size:56px 56px,auto}.nav-wrap{padding:.78rem 1rem}.nav-links{display:none;position:absolute;left:1rem;right:1rem;top:68px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:.55rem;box-shadow:0 16px 42px rgba(20,28,38,.08)}.nav-links.open{display:grid}.nav-links a{padding:.82rem}.menu-btn{display:inline-flex;background:var(--paper);color:var(--ink-strong);border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:.55rem .7rem;font-family:inherit;font-weight:700}.hero,.page-hero{padding-top:3.65rem;padding-bottom:3.15rem}.hero.artifact-hero{padding:0;background-size:56px 56px,auto}.artifact-wrap{padding:2.05rem 1rem 1.65rem}.release-strip{grid-template-columns:1fr 1fr;margin-bottom:1rem}.release-strip div{padding:.55rem .62rem}.release-strip div:before{display:none}.release-strip div:nth-child(3){display:block;grid-column:1/-1;border-top:1px solid var(--line)}.release-strip span{font-size:.66rem}.release-strip strong{font-size:.78rem}.release-strip code{font-size:.66rem}.artifact-copy h1{font-size:2.08rem;margin-top:.7rem}.artifact-copy .lede{font-size:.96rem;line-height:1.5;margin-top:.72rem}.checker-trace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;width:100%;margin-top:.78rem;font-size:.68rem}.checker-trace span,.checker-trace strong{min-width:0;min-height:2rem;padding:.4rem .48rem;overflow:hidden;text-overflow:ellipsis}.checker-trace span{border-right:1px solid var(--line)}.checker-trace span:after{position:static;width:auto;height:auto;margin-left:.35rem;border:0;transform:none;background:transparent;color:var(--accent)}.boundary-panel{margin-top:.82rem}.boundary-head{padding:.52rem .65rem}.boundary-head span{font-size:.68rem}.boundary-head strong{font-size:.66rem;padding:.2rem .45rem}.boundary-panel pre{padding:.6rem .65rem .68rem;font-size:.78rem;line-height:1.42}.boundary-ledger{grid-template-columns:1fr 1fr}.boundary-ledger div{padding:.46rem .58rem}.boundary-ledger div:nth-child(n+3){display:none}.boundary-ledger span{font-size:.65rem}.boundary-ledger strong{font-size:.78rem}.artifact-preview{display:none}.review-note{margin-top:.72rem;padding-left:.72rem;font-size:.9rem;line-height:1.5}.artifact-hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;margin-top:1rem;gap:.6rem}.artifact-hero .hero-actions .btn:first-child{grid-column:1/-1}.artifact-hero .btn{width:100%;min-height:38px;padding:.55rem .72rem;font-size:.86rem}h1{font-size:2.62rem;max-width:100%}.page-hero h1{font-size:2.45rem}.lede{font-size:1.02rem}.section{padding:3rem 1rem}.footer-wrap{grid-template-columns:1fr}.brand-text span{font-size:.76rem}}</style>
-  <link rel="preload" href="assets/styles.min.css" as="style">
-  <link rel="stylesheet" href="assets/styles.min.css" media="print" data-deferred-style="true">
-  <noscript><link rel="stylesheet" href="assets/styles.min.css"></noscript>
+  <link rel="stylesheet" href="assets/styles.min.css">
+  <link rel="stylesheet" href="assets/lab.css">
+  <script type="module" src="assets/guide.js"></script>
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -37,7 +36,7 @@
         <span class="brand-text"><strong>PNP Labs</strong><span>formal reconstruction</span></span>
       </a>
       <nav id="nav" class="nav-links" data-nav aria-label="Main navigation">
-<a class="active" aria-current="page" href="index.html">Overview</a>
+<a class="active" aria-current="page" href="index.html">Overview</a><a href="index.html#guide">Proof guide</a>
 <a href="updates.html">Updates</a>
 <a href="faq.html">FAQ</a>
 <a href="status.html">Formal status</a>
@@ -48,33 +47,190 @@
     </div>
   </header>
   <main id="main">
-    <section class="section compact" data-current-publication-summary><div class="callout"><div><div class="section-label">Current proof boundary</div><h2>Current findings and proof limits</h2>
-<!-- CURRENT_CORRECTIONS:SUMMARY:START -->
-<div data-progress-correction="growing-window-enumeration-size-correction"><div class="section-label">Correction, not an earned milestone · <time datetime="2026-10-13T00:01:18.447Z">2026-10-13</time></div><h3>Why expanding an exhaustive search does not fix its size problem</h3><p>A checked family of circuit examples shows a limit of expanding the existing exhaustive search. For these inputs, any accepted improvement needs a complete candidate list that eventually exceeds every polynomial bound in the encoded input length.</p><p>This rules out a polynomial-size guarantee for that fully materialized enumeration strategy, not every possible solver. It does not bound how many candidates a selective search must visit, rule out compressed or lazy methods, or claim that these examples arise from the SAT reduction. It does not settle P versus NP or earn additional proof-completion credit.</p><p>This correction adds no earned positive publication row or fixed checkpoint credit. <a href="updates.html#growing-window-enumeration-size-correction">Read the verified correction and its limits</a>.</p></div>
-
-<div data-progress-correction="fixed-window-global-minimum-correction"><div class="section-label">Correction, not an earned milestone · <time datetime="2026-09-30T09:19:45.289Z">2026-09-30</time></div><h3>Why a complete local search can still miss a global improvement</h3><p>The project has verified a limit of the implemented circuit search: no fixed cap on the number of gates checked together makes it a complete test for global minimality. For every such cap, a circuit can be made smaller even though the complete bounded search finds no accepted improvement. Every proper selected part, including disconnected selections, is already minimal when its boundary inputs are treated as independent.</p><p>The result rules out using this fixed-size local search alone to certify that an entire circuit is minimal. It does not settle P versus NP or rule out growing windows or transformations that use the surrounding circuit. A corrected route must still prove global coverage and polynomial runtime for the complete construction. This correction does not earn a positive milestone or increase the proof-completion estimate.</p><p>This correction adds no earned positive publication row or fixed checkpoint credit. <a href="updates.html#fixed-window-global-minimum-correction">Read the verified correction and its limits</a>.</p></div>
-
-<div data-progress-correction="unrestricted-compatible-support-slack-correction"><div class="section-label">Correction, not an earned milestone · <time datetime="2026-09-24T10:49:06.933Z">2026-09-24</time></div><h3>A verified limit on replacing parts of a circuit</h3><p>The project has verified a counterexample to an unrestricted reading of the original report&#39;s replacement claim. The checked example has a smaller replacement for one part, but inserting it would create a circular dependency; the whole circuit was already minimal.</p><p>This does not invalidate the checked replacement results that enforce the necessary restrictions, and it does not settle P versus NP. It identifies a central obligation for the next research: derive the admissible replacements and show that the general method can use them without losing the required saving.</p><p>This correction adds no earned positive publication row or fixed checkpoint credit. <a href="updates.html#unrestricted-compatible-support-slack-correction">Read the verified correction and its limits</a>.</p></div>
-<!-- CURRENT_CORRECTIONS:SUMMARY:END -->
-<p><strong>Latest earned milestone: M284.</strong></p><h3>Bounding the work needed to simplify an input</h3><p>The project now proves a polynomial bound for the complete machine that reads an input and produces its reduced problem. It also proves that the machine for replaying the recorded simplifications can recover a valid original answer from a genuine solution of that reduced problem, within a polynomial bound.</p><p>This closes the running-time gap for these two defined phases, not for a complete solver. The remaining problem can still be unresolved, and this work does not find its solution. The replay bound starts with its encoded request; an additional machine to assemble that request is not claimed. The overall proof estimate is unchanged.</p><p>Risk-weighted proof completion estimate: 40%, with uncertainty 20% to 40%. Formal artefact coverage: 260 of 262 current scoped publication rows earned. Global gates closed: 0 of 5. Project-specific axioms remaining: 0. The eligible root theorem PNP.Main.p_eq_np remains absent and the publication gate is false.</p><p>P = NP is not established.</p><p><a href="updates.html#2026-10-18-source-contraction-phase-polynomial-runtime-and-witness-replay">Read the source-bound milestone and limitations</a></p></div></div></section>
-
-
-<section class="hero artifact-hero home-hero" aria-labelledby="hero-title">
-  <div class="artifact-wrap">
-    <div class="artifact-grid">
-      <div class="artifact-copy home-hero-copy">
-        <span class="eyebrow">Formal reconstruction in progress</span>
-        <h1 id="hero-title">A machine-checked reconstruction of a proposed route to P = NP.</h1>
-        <p class="current-result"><strong>Current result: P = NP is not established.</strong></p>
-        <p class="lede"><strong>P versus NP</strong> asks whether problems with answers that can be checked efficiently can also be solved efficiently. <strong>Lean</strong> is software that checks each stated mathematical step. This project is rebuilding a proposed route in Lean so that completed steps, assumptions, and gaps are explicit.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#p-vs-np">Understand P versus NP</a>
-          <a class="btn secondary" href="status.html">View formal status</a>
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="intro-inner">
+        <div class="intro-copy">
+          <span class="lab-label"><span class="signal"></span> Open problem</span>
+          <h1 id="hero-title" aria-label="P versus NP">P <span>vs</span> NP</h1>
+          <p class="question">If we can check an answer quickly, can we also find it quickly?</p>
+          <p class="intro-note">Explore the mathematics behind our search, the steps already checked by computer and the gap that remains.</p>
+          <div class="intro-actions">
+            <a href="#guide" class="btn primary" data-start-guide><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2.8v14.4L17 10Z"/></svg>Play visual guide</a>
+            <a href="#boundary" class="jump-link">Where we stand <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-        <p><strong>December research note:</strong> In one kind of network, a whole group of switches can act like one. That helps us find a working combination without trying every possibility. <a href="updates.html#research-2026-12-16">How the shortcut works and where it stops</a>.</p>
+        <figure class="tree" aria-label="Five switches give 32 paths. Find tries settings in order. Check follows one proposed answer. This example does not rule out a faster search.">
+          <div class="tree-view">
+            <canvas width="1440" height="930" aria-hidden="true"></canvas>
+            <noscript>Five switches give 32 possible settings. Trying each setting could take 32 attempts. With a proposed answer you only need to check that setting against the rules.</noscript>
+          </div>
+          <figcaption>
+            <div class="tree-controls" hidden>
+              <div role="group" aria-label="Compare search and verification">
+                <button type="button" data-mode="search" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>Find</button>
+                <button type="button" data-mode="check" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></svg>Check</button>
+              </div>
+              <button type="button" data-motion aria-label="Pause animation"></button>
+            </div>
+            <span class="tree-caption" aria-live="polite">5 switches · Check 1 of 32 settings</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
+    <section id="guide" class="lab-section" aria-labelledby="guide-title">
+      <div class="guide-head">
+        <div>
+          <span class="lab-label">Interactive chapters</span>
+          <h2 id="guide-title">Visual proof guide</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Show chapters by evidence" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="checked" aria-pressed="false">Checked results</button>
+          <button type="button" data-filter="limit" aria-pressed="false">Limits</button>
+          <button type="button" data-filter="research" aria-pressed="false">Research</button>
+        </div>
+      </div>
+      <div class="chapters">
+        <details class="chapter" id="chapter-check" data-type="checked">
+          <summary>
+            <span class="drawing" data-picture="check" aria-hidden="true"></span>
+            <span class="chapter-top"><span>01</span><span class="launch" aria-hidden="true"></span></span>
+            <span class="chapter-tag">Lean-checked result</span>
+            <strong>Checking vs finding</strong>
+            <span class="chapter-caption">Why testing one answer is different from searching for it.</span>
+          </summary>
+          <ol>
+            <li><h3>Try a switch puzzle</h3><p>Choose which switches to turn on. At least one of A or B must be on. B and C must be opposite. Can you get both rules to pass?</p></li>
+            <li><h3>Check one suggestion</h3><p>Take A on, B off, C on. The first rule passes because A is on. The second passes because B and C differ. We can confirm this answer by inspecting the rules.</p></li>
+            <li><h3>Now remove the answer</h3><p>Three switches give eight settings. Every extra switch doubles that number. The checked result says we can efficiently verify a proposed assignment to a list of logical rules. It does not say we must try every setting to find one.</p></li>
+          </ol>
+          <p class="sources">Read the evidence: <a href="updates.html#2026-09-11-concrete-cnf-np-completeness">CNF-SAT in the concrete model</a>.</p>
+        </details>
+        <details class="chapter" id="chapter-translate" data-type="checked">
+          <summary>
+            <span class="drawing" data-picture="translate" aria-hidden="true"></span>
+            <span class="chapter-top"><span>02</span><span class="launch" aria-hidden="true"></span></span>
+            <span class="chapter-tag">Lean-checked result</span>
+            <strong>Turning checks into rules</strong>
+            <span class="chapter-caption">How one puzzle can stand in for many different problems.</span>
+          </summary>
+          <ol>
+            <li><h3>Record the checker</h3><p>Imagine a film of a computer checking a proposed answer. Each row is one moment. The cells show what is on its tape, where it is reading and what it is doing.</p></li>
+            <li><h3>Write rules for the film</h3><p>Instead of making the film, write rules for its first frame, each allowed move and a successful ending. Leave the proposed answer blank. A valid completed film must obey all the rules at once.</p></li>
+            <li><h3>Translate without solving</h3><p>In the project’s model, every problem with an efficient checker and a short certificate can be turned into a Boolean puzzle called CNF-SAT. The translation takes polynomial time and preserves yes or no. Finding a satisfying assignment is a different job.</p></li>
+          </ol>
+          <p class="sources">Read the evidence: <a href="updates.html#2026-09-10-concrete-cook-levin-complete-builder">The complete formula builder</a>, <a href="updates.html#2026-09-11-concrete-cnf-np-completeness">NP-completeness</a>.</p>
+        </details>
+        <details class="chapter" id="chapter-share" data-type="checked">
+          <summary>
+            <span class="drawing" data-picture="share" aria-hidden="true"></span>
+            <span class="chapter-top"><span>03</span><span class="launch" aria-hidden="true"></span></span>
+            <span class="chapter-tag">Lean-checked result</span>
+            <strong>A smaller circuit</strong>
+            <span class="chapter-caption">How two identical calculations can share one result.</span>
+          </summary>
+          <ol>
+            <li><h3>Two copies, the same inputs</h3><p>A NAND gate gives 0 only when both input bits are 1. Here two gates receive the very same pair of bits. Whatever A and B are, both gates give the same result.</p></li>
+            <li><h3>Send one result two ways</h3><p>Let both output wires read the first gate. Neither output can tell which copy did the work. The second gate is now unused.</p></li>
+            <li><h3>Keep the saving in perspective</h3><p>Remove the duplicate. The formal work checks a way to share repeated operations. It also translates logical puzzles to circuit questions. Neither result finds the smallest possible circuit in every case.</p></li>
+          </ol>
+          <p class="sources">Read the evidence: <a href="updates.html#2026-09-13-pccmin-constructive-nand-sharing">Sharing repeated NAND operations</a>, <a href="updates.html#2026-08-10-concrete-locked-nand-threshold-publication">circuit translation</a>.</p>
+        </details>
+        <details class="chapter" id="chapter-limit" data-type="limit">
+          <summary>
+            <span class="drawing" data-picture="limit" aria-hidden="true"></span>
+            <span class="chapter-top"><span>04</span><span class="launch" aria-hidden="true"></span></span>
+            <span class="chapter-tag">Checked limitation</span>
+            <strong>When local search fails</strong>
+            <span class="chapter-caption">Why checking every small part can miss a bigger saving.</span>
+          </summary>
+          <ol>
+            <li><h3>Set a limit on each move</h3><p>Suppose we only change two gates at a time. We must preserve what the rest of the circuit sees. Even if we try every such edit, a smaller whole circuit can escape us.</p></li>
+            <li><h3>Look at the whole circuit</h3><p>The diagram is a sketch of a checked family of counterexamples. For any fixed limit there are circuits where every allowed small replacement fails to save a gate, but a larger replacement works.</p></li>
+            <li><h3>Why not just try more?</h3><p>Listing every larger candidate runs into a second checked limit: on some inputs that list outgrows every polynomial in the input size. This rules out that particular strategy, not all possible shortcuts.</p></li>
+          </ol>
+          <p class="sources">Read the evidence: <a href="updates.html#fixed-window-global-minimum-correction">A checked limit on local search</a>, <a href="updates.html#growing-window-enumeration-size-correction">cost of listing candidates</a>.</p>
+        </details>
+        <details class="chapter" id="chapter-replay" data-type="checked">
+          <summary>
+            <span class="drawing" data-picture="replay" aria-hidden="true"></span>
+            <span class="chapter-top"><span>05</span><span class="launch" aria-hidden="true"></span></span>
+            <span class="chapter-tag">Lean-checked result</span>
+            <strong>Rebuilding an answer</strong>
+            <span class="chapter-caption">Which parts of solving a puzzle we can already do efficiently.</span>
+          </summary>
+          <ol>
+            <li><h3>Keep a record as you simplify</h3><p>Here is a small analogy. If B must equal A and C must be the opposite of B, set aside the instructions B = A and C = NOT B. We still have to find A subject to the remaining rules.</p></li>
+            <li><h3>The missing step</h3><p>The project has checked a way to build a reduced problem in polynomial time. Its simplifications can stop with the answer still unknown. Imagine someone hands us a genuine solution of what remains: A is on.</p></li>
+            <li><h3>Run the instructions back</h3><p>Restore B as on and C as off. In the formal construction, a replay machine recovers a valid original answer in polynomial time given an encoded request with a genuine reduced solution. The bound does not include finding that solution or building the request.</p></li>
+          </ol>
+          <p class="sources">Read the evidence: <a href="updates.html#2026-10-18-source-contraction-phase-polynomial-runtime-and-witness-replay">Simplification and witness replay</a>, <a href="updates.html#2026-10-16-source-scalar-quadratic-contraction-class-completeness">scope of the search</a>.</p>
+        </details>
+        <details class="chapter" id="chapter-signals" data-type="research">
+          <summary>
+            <span class="drawing" data-picture="signals" aria-hidden="true"></span>
+            <span class="chapter-top"><span>06</span><span class="launch" aria-hidden="true"></span></span>
+            <span class="chapter-tag">Research note</span>
+            <strong>When signals cancel</strong>
+            <span class="chapter-caption">A promising shortcut for one special kind of network.</span>
+          </summary>
+          <ol>
+            <li><h3>Two signals can cancel</h3><p>Imagine a light that starts off and flips for each signal. One signal turns it on. Two switch it back off. Counting paths is not enough to tell us which switches will work.</p></li>
+            <li><h3>When a group acts as one</h3><p>In the network studied, links work both ways and no switch connects to itself. Sometimes all the relevant information a group sends out, together with its input and output labels, fits into one binary signal. The argument lets one switch stand in for that group.</p></li>
+            <li><h3>A method with limits</h3><p>When a solution exists, try leaving out a switch. If a solution is still possible, keep it out. Repeat to recover a working set. The research argument needs special conditions, including a unique internal solution for the chosen set and just one output test. It is not a general solver or a new formal proof.</p></li>
+          </ol>
+          <p class="sources">Read the evidence: <a href="updates.html#research-2026-12-16">December research note and limitations</a>.</p>
+        </details>
+      </div>
+      <p class="guide-note">These animations illustrate the ideas. Lean, a proof checker, checks the precise mathematical statements linked in each chapter. The research note is separate.</p>
+    </section>
+    <dialog class="player" aria-labelledby="lesson-title">
+      <div class="player-top">
+        <span class="lab-label" data-chapter></span>
+        <button type="button" class="close-player" aria-label="Close chapter">×</button>
+      </div>
+      <h2 id="lesson-title"></h2>
+      <div class="player-drawing"></div>
+      <div class="playback">
+        <button type="button" class="toggle-play"></button>
+        <div class="step-rail" role="group" aria-label="Choose a step"></div>
+        <span class="step-count"></span>
+      </div>
+      <div class="explanation" aria-live="polite" aria-atomic="true"></div>
+      <div class="player-foot">
+        <button type="button" data-prev class="btn secondary">← Back</button>
+        <button type="button" data-next class="btn primary">Next step →</button>
+      </div>
+    </dialog>
+
+    <section id="boundary" class="lab-section frontier" aria-labelledby="frontier-title">
+      <span class="lab-label">Research boundary</span>
+      <h2 id="frontier-title">Where the proof stops</h2>
+      <p class="current-result"><strong>Current result: P = NP is not established.</strong> We can do the work on either side of the gap. We cannot yet bridge it.</p>
+      <ol class="bridge">
+        <li><span class="lab-label">01 / Checked</span><h3>Simplify the puzzle</h3><p>Build a smaller or equivalent set of rules without changing whether a solution exists. Record how to undo each change.</p></li>
+        <li><span class="lab-label">02 / Still open</span><h3>Solve what remains</h3><p>For every input, find a solution or correctly report that there is none. Show that the total work always stays within a polynomial bound.</p></li>
+        <li><span class="lab-label">03 / Checked with input</span><h3>Rebuild the answer</h3><p>Given a real solution and the encoded replay instructions, recover an answer to the original puzzle efficiently.</p></li>
+      </ol>
+      <p class="bridge-note">This describes one route to P = NP. If it fails, that alone would not prove P ≠ NP.</p>
+      <details class="context-panel gate-questions">
+        <summary>What would it take to finish this proof?</summary>
+        <p>We have checked how to translate problems into puzzles, removed four project-specific assumptions and built tools to simplify a puzzle and reconstruct an answer. To finish this route, we need to answer five questions.</p>
+        <ol>
+          <li data-gate="concrete-sat"><strong>Can the computer decide every puzzle?</strong> Give one deterministic procedure that answers yes or no for every input in our machine model.</li>
+          <li data-gate="residual-band-minimizer"><strong>Can it find the best remaining circuit?</strong> Build a method that always finds the exact minimum, without someone supplying the hard choices.</li>
+          <li data-gate="unconditional-zero-slack"><strong>How do we know when to stop?</strong> Prove that when the method runs out of improvements, no better answer is hiding beyond the moves it tried.</li>
+          <li data-gate="polynomial-runtime-bounds"><strong>Does the whole method stay efficient?</strong> Bound the work and the size of every supporting record by a fixed polynomial in the input length. For example, listing all settings takes twice as many tries with every extra switch.</li>
+          <li data-gate="root-theorem-axiom-audit"><strong>Do all the pieces fit?</strong> Use the results together to prove the exact final statement in Lean, then check that the proof relies on no project-specific assumptions.</li>
+        </ol>
+        <div class="source-actions"><a href="status.html#proof-progress" class="btn secondary">See the formal checks</a></div>
+      </details>
+    </section>
+    <div class="lab-section evidence-layout">
+      <div class="evidence-copy">
         <article class="latest-milestone" aria-labelledby="latest-milestone-title"><div class="section-label">Latest machine-checked milestone</div><h2 id="latest-milestone-title">Bounding the work needed to simplify an input</h2><p>The project now proves a polynomial bound for the complete machine that reads an input and produces its reduced problem. It also proves that the machine for replaying the recorded simplifications can recover a valid original answer from a genuine solution of that reduced problem, within a polynomial bound.</p><p>This closes the running-time gap for these two defined phases, not for a complete solver. The remaining problem can still be unresolved, and this work does not find its solution. The replay bound starts with its encoded request; an additional machine to assemble that request is not claimed. The overall proof estimate is unchanged.</p><a href="updates.html#2026-10-18-source-contraction-phase-polynomial-runtime-and-witness-replay">Read the plain-language and technical update →</a><p class="boundary-copy">P = NP is not established.</p></article>
-
+        <p class="research-link"><strong>December research note:</strong> In one kind of network, a whole group of switches can act like one. That helps us find a working combination without trying every possibility. <a href="updates.html#research-2026-12-16">How the shortcut works and where it stops</a>.</p>
         <details class="boundary-panel" data-formal-status-root data-status-state="fail-closed" data-current-milestone="source-contraction-phase-polynomial-runtime-and-witness-replay">
           <summary class="boundary-head">
             <span class="boundary-summary-main"><span>Technical theorem boundary · gate closed · 5 blockers</span><strong data-formal-status-label>not established</strong></span>
@@ -2970,6 +3126,17 @@ concretePublicationGate.passed = false</pre>
           </div>
           <p>Coordinates and hashes make the published files identifiable and reproducible. They do not, by themselves, show that a mathematical statement is true.</p>
         </details>
+        <details class="context-panel"><summary>Formal findings and corrections</summary>
+<section class="section compact" data-current-publication-summary><div class="callout"><div><div class="section-label">Current proof boundary</div><h2>Current findings and proof limits</h2>
+<!-- CURRENT_CORRECTIONS:SUMMARY:START -->
+<div data-progress-correction="growing-window-enumeration-size-correction"><div class="section-label">Correction, not an earned milestone · <time datetime="2026-10-13T00:01:18.447Z">2026-10-13</time></div><h3>Why expanding an exhaustive search does not fix its size problem</h3><p>A checked family of circuit examples shows a limit of expanding the existing exhaustive search. For these inputs, any accepted improvement needs a complete candidate list that eventually exceeds every polynomial bound in the encoded input length.</p><p>This rules out a polynomial-size guarantee for that fully materialized enumeration strategy, not every possible solver. It does not bound how many candidates a selective search must visit, rule out compressed or lazy methods, or claim that these examples arise from the SAT reduction. It does not settle P versus NP or earn additional proof-completion credit.</p><p>This correction adds no earned positive publication row or fixed checkpoint credit. <a href="updates.html#growing-window-enumeration-size-correction">Read the verified correction and its limits</a>.</p></div>
+
+<div data-progress-correction="fixed-window-global-minimum-correction"><div class="section-label">Correction, not an earned milestone · <time datetime="2026-09-30T09:19:45.289Z">2026-09-30</time></div><h3>Why a complete local search can still miss a global improvement</h3><p>The project has verified a limit of the implemented circuit search: no fixed cap on the number of gates checked together makes it a complete test for global minimality. For every such cap, a circuit can be made smaller even though the complete bounded search finds no accepted improvement. Every proper selected part, including disconnected selections, is already minimal when its boundary inputs are treated as independent.</p><p>The result rules out using this fixed-size local search alone to certify that an entire circuit is minimal. It does not settle P versus NP or rule out growing windows or transformations that use the surrounding circuit. A corrected route must still prove global coverage and polynomial runtime for the complete construction. This correction does not earn a positive milestone or increase the proof-completion estimate.</p><p>This correction adds no earned positive publication row or fixed checkpoint credit. <a href="updates.html#fixed-window-global-minimum-correction">Read the verified correction and its limits</a>.</p></div>
+
+<div data-progress-correction="unrestricted-compatible-support-slack-correction"><div class="section-label">Correction, not an earned milestone · <time datetime="2026-09-24T10:49:06.933Z">2026-09-24</time></div><h3>A verified limit on replacing parts of a circuit</h3><p>The project has verified a counterexample to an unrestricted reading of the original report&#39;s replacement claim. The checked example has a smaller replacement for one part, but inserting it would create a circular dependency; the whole circuit was already minimal.</p><p>This does not invalidate the checked replacement results that enforce the necessary restrictions, and it does not settle P versus NP. It identifies a central obligation for the next research: derive the admissible replacements and show that the general method can use them without losing the required saving.</p><p>This correction adds no earned positive publication row or fixed checkpoint credit. <a href="updates.html#unrestricted-compatible-support-slack-correction">Read the verified correction and its limits</a>.</p></div>
+<!-- CURRENT_CORRECTIONS:SUMMARY:END -->
+<p><strong>Latest earned milestone: M284.</strong></p><h3>Bounding the work needed to simplify an input</h3><p>The project now proves a polynomial bound for the complete machine that reads an input and produces its reduced problem. It also proves that the machine for replaying the recorded simplifications can recover a valid original answer from a genuine solution of that reduced problem, within a polynomial bound.</p><p>This closes the running-time gap for these two defined phases, not for a complete solver. The remaining problem can still be unresolved, and this work does not find its solution. The replay bound starts with its encoded request; an additional machine to assemble that request is not claimed. The overall proof estimate is unchanged.</p><p>Risk-weighted proof completion estimate: 40%, with uncertainty 20% to 40%. Formal artefact coverage: 260 of 262 current scoped publication rows earned. Global gates closed: 0 of 5. Project-specific axioms remaining: 0. The eligible root theorem PNP.Main.p_eq_np remains absent and the publication gate is false.</p><p>P = NP is not established.</p><p><a href="updates.html#2026-10-18-source-contraction-phase-polynomial-runtime-and-witness-replay">Read the source-bound milestone and limitations</a></p></div></div></section>
+</details>
       </div>
 <!-- PROOF_PROGRESS:HOME:START -->
       <aside class="home-progress-rail" aria-labelledby="home-progress-title" data-proof-progress-model="fixed-risk-weighted-checkpoints-v0" data-proof-progress-coordinate="PNP-FORMAL-RECONSTRUCTION-STATUS-2026-10-18-284">
@@ -2996,11 +3163,11 @@ concretePublicationGate.passed = false</pre>
       </aside>
 <!-- PROOF_PROGRESS:HOME:END -->
     </div>
-  </div>
-</section>
-<div class="shell">
+    <div class="shell">
+
   <section id="p-vs-np" class="section compact" aria-labelledby="plain-question-title">
     <div class="section-head"><div><div class="section-label">The question in one minute</div><h2 id="plain-question-title">What does P versus NP ask?</h2></div><p>Here, “efficiently” means the work grows at a manageable polynomial rate as the input gets larger. The question is foundational because it separates finding answers from checking them.</p></div>
+    <p class="intro-definition"><strong>P versus NP</strong> asks whether problems with answers that can be checked efficiently can also be solved efficiently. <strong>Lean</strong> is software that checks each stated mathematical step. This project is rebuilding a proposed route in Lean so that completed steps, assumptions, and gaps are explicit.</p>
     <div class="status-snapshot">
       <article class="snapshot-card"><h3>P: problems we can solve efficiently</h3><p>There is an algorithm that finds an answer within the required polynomial-time limit.</p></article>
       <article class="snapshot-card next"><h3>NP: answers we can check efficiently</h3><p>If someone supplies a proposed answer, an algorithm can verify it within a polynomial-time limit.</p></article>
@@ -3017,7 +3184,9 @@ concretePublicationGate.passed = false</pre>
     </div>
   </section>
 
-  <section class="section compact" data-current-milestone="source-contraction-phase-polynomial-runtime-and-witness-replay"><div class="callout"><div><div class="section-label">Current bottom line</div><h2>Current findings and proof limits</h2>
+    <p class="scope-note">A machine-checked reconstruction of a proposed route to P = NP.</p>
+  <details class="context-panel"><summary>Current bottom line and technical history</summary>
+<section class="section compact" data-current-milestone="source-contraction-phase-polynomial-runtime-and-witness-replay"><div class="callout"><div><div class="section-label">Current bottom line</div><h2>Current findings and proof limits</h2>
 <!-- CURRENT_CORRECTIONS:BOTTOM_LINE:START -->
 <div data-progress-correction="growing-window-enumeration-size-correction"><div class="section-label">Correction, not an earned milestone · <time datetime="2026-10-13T00:01:18.447Z">2026-10-13</time></div><h3>Why expanding an exhaustive search does not fix its size problem</h3><p>A checked family of circuit examples shows a limit of expanding the existing exhaustive search. For these inputs, any accepted improvement needs a complete candidate list that eventually exceeds every polynomial bound in the encoded input length.</p><p>This rules out a polynomial-size guarantee for that fully materialized enumeration strategy, not every possible solver. It does not bound how many candidates a selective search must visit, rule out compressed or lazy methods, or claim that these examples arise from the SAT reduction. It does not settle P versus NP or earn additional proof-completion credit.</p><p>This correction adds no earned positive publication row or fixed checkpoint credit. <a href="updates.html#growing-window-enumeration-size-correction">Read the verified correction and its limits</a>.</p></div>
 
@@ -3026,8 +3195,8 @@ concretePublicationGate.passed = false</pre>
 <div data-progress-correction="unrestricted-compatible-support-slack-correction"><div class="section-label">Correction, not an earned milestone · <time datetime="2026-09-24T10:49:06.933Z">2026-09-24</time></div><h3>A verified limit on replacing parts of a circuit</h3><p>The project has verified a counterexample to an unrestricted reading of the original report&#39;s replacement claim. The checked example has a smaller replacement for one part, but inserting it would create a circular dependency; the whole circuit was already minimal.</p><p>This does not invalidate the checked replacement results that enforce the necessary restrictions, and it does not settle P versus NP. It identifies a central obligation for the next research: derive the admissible replacements and show that the general method can use them without losing the required saving.</p><p>This correction adds no earned positive publication row or fixed checkpoint credit. <a href="updates.html#unrestricted-compatible-support-slack-correction">Read the verified correction and its limits</a>.</p></div>
 <!-- CURRENT_CORRECTIONS:BOTTOM_LINE:END -->
 <p><strong>Latest earned milestone: M284.</strong></p><h3>Bounding the work needed to simplify an input</h3><p>The project now proves a polynomial bound for the complete machine that reads an input and produces its reduced problem. It also proves that the machine for replaying the recorded simplifications can recover a valid original answer from a genuine solution of that reduced problem, within a polynomial bound.</p><p>This closes the running-time gap for these two defined phases, not for a complete solver. The remaining problem can still be unresolved, and this work does not find its solution. The replay bound starts with its encoded request; an additional machine to assemble that request is not claimed. The overall proof estimate is unchanged.</p><p>Risk-weighted proof completion estimate: 40%, with uncertainty 20% to 40%. Formal artefact coverage: 260 of 262 current scoped publication rows earned. Global gates closed: 0 of 5. Project-specific axioms remaining: 0. The eligible root theorem PNP.Main.p_eq_np remains absent and the publication gate is false.</p><p>P = NP is not established.</p><p><a href="updates.html#2026-10-18-source-contraction-phase-polynomial-runtime-and-witness-replay">Read the source-bound milestone and limitations</a></p></div></div></section>
-</div>
-
+</details>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="footer-wrap">
