@@ -339,13 +339,18 @@ main .proof-progress-dashboard > .card { background: var(--paper); padding: clam
 .subscribe { margin-top: 1.25rem; max-width: 48rem; }
 .subscribe .feed-box { padding-inline: 0; border: 0; }
 main .updates-hero { padding-bottom: 1rem; }
-#research-2026-12-16 .card { border: 1px solid #624770; padding: clamp(1.25rem,3vw,2.75rem); background: linear-gradient(118deg,#1b192b,var(--paper)); }
-#research-2026-12-16 .section-label { color: #edaff4; }
+section[id^="research-"] .card { border: 1px solid #624770; padding: clamp(1.25rem,3vw,2.75rem); background: linear-gradient(118deg,#1b192b,var(--paper)); }
+section[id^="research-"] .section-label { color: #edaff4; }
+.lights-example { margin: 1.5rem 0; max-width: 83ch; }
+.lights-example div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+.lights-example p { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--page); }
+.lights-example strong { color: var(--ink-strong); }
+.lights-example span { margin-top: auto; color: var(--accent); font-weight: 700; }
 main :is(.faq-list,.milestone-ledger,.update-current-metrics) { min-width: 0; }
 #history article { content-visibility: auto; contain-intrinsic-size: auto 540px; }
 #history .faq-list { max-width: 960px; margin: 0 auto; }
 #history .card { padding: clamp(1.2rem, 2.4vw, 2.2rem); }
-#history .card p, #research-2026-12-16 p { max-width: 83ch; }
+#history .card p, section[id^="research-"] p { max-width: 83ch; }
 #history article:target { outline: 1px solid var(--accent); }
 .find-records { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; width: min(960px,100%); margin: 0 auto 1.3rem; }
 .find-records input, .find-records select { min-height: 48px; padding: .66rem .92rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--code-bg); }

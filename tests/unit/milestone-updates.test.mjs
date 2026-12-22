@@ -125,6 +125,35 @@ test("the December note is research only and preserves its original proof snapsh
   assert.throws(() => renderUpdatesHtml(model), /December research note: source coordinate is absent/u);
 });
 
+test("the 22 December account is a project report, not an endorsement or a proof result", async () => {
+  const [data, status, index] = await fixtures();
+  const model = validateUpdatesModel(data, status, index);
+  const id = "research-2026-12-22";
+  const row = model.proofProgress.history.find((entry) => entry.asOfCoordinate === "PNP-FORMAL-RECONSTRUCTION-STATUS-2026-10-18-284");
+  const html = renderUpdatesHtml(model);
+  const start = html.indexOf(`id="${id}"`);
+  assert.ok(start > 0 && start === html.lastIndexOf(`id="${id}"`));
+  assert.ok(start < html.indexOf('id="research-2026-12-16"'));
+  const note = html.slice(start, html.indexOf("</section>", start));
+  assert.match(note, /PNP Labs research note, not an earned milestone/u);
+  assert.match(note, /All three on: 1 in 8/u);
+  assert.match(note, /All three on: never/u);
+  assert.match(note, /OpenAI’s Codex assistant ended this automated run/u);
+  assert.match(note, /under its safety rules, citing potential risks to cryptography/u);
+  assert.match(note, /not a statement from OpenAI/u);
+  assert.match(note, /nothing about how close the project is/u);
+  assert.match(note, /Neither P = NP nor P ≠ NP has been established/u);
+  assert.doesNotMatch(note, /data-milestone-id|data-update-kind|OpenAI (?:blocked|confirmed|certified|endorsed)/iu);
+  assert.ok(!renderAtomFeed(model).includes(id));
+  assert.ok(![...model.entries, ...model.corrections].some((entry) => entry.id === id));
+  assert.ok(note.includes(`Formal artefact coverage: ${row.formalArtefactCoverage.earnedRows} of ${row.formalArtefactCoverage.totalRows}`));
+  assert.ok(note.includes(`Risk-weighted proof completion estimate: ${row.riskWeightedProofCompletionPercent}%`));
+  assert.ok(note.includes(`Uncertainty range: ${row.uncertaintyLowPercent}% to ${row.uncertaintyHighPercent}%`));
+  assert.ok(note.includes(`Global gates closed: ${row.globalGatesClosed} of ${row.globalGatesAvailable}`));
+  const home = await readFile(path.join(repositoryRoot, "index.html"), "utf8");
+  assert.ok(home.includes(`href="updates.html#${id}"`));
+});
+
 test("HTML puts two plain-language paragraphs before one collapsed source-derived technical dropdown", async () => {
   const [data, status, index] = await fixtures();
   const model = validateUpdatesModel(data, status, index);
