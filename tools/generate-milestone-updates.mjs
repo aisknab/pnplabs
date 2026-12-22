@@ -550,10 +550,40 @@ function renderUpdateArticle(entry) {
     + `      </article>`;
 }
 
-// An editorial research note is not a milestone, a correction, or an Atom entry.
-function renderDecemberResearchNote(progress) {
+// Editorial research notes are outside the formal milestone and correction feed.
+function renderDecemberResearchNotes(progress) {
   const snapshot = historyProgressSnapshot(progress, "PNP-FORMAL-RECONSTRUCTION-STATUS-2026-10-18-284", "December research note");
-  return `    <section class="section compact" id="research-2026-12-16" aria-labelledby="research-title">
+  const snapshotHtml = `        <div class="update-current-metrics"><strong>Formal record at the time of this note (M284, unchanged)</strong>
+          <ul>
+            <li>Formal artefact coverage: ${snapshot.formalArtefactCoverageEarnedRows} of ${snapshot.formalArtefactCoverageTotalRows} current scoped publication rows earned</li>
+            <li>Risk-weighted proof completion estimate: ${snapshot.riskWeightedProofCompletionPercent}%</li>
+            <li>Uncertainty range: ${snapshot.uncertaintyLowPercent}% to ${snapshot.uncertaintyHighPercent}%</li>
+            <li>Global gates closed: ${snapshot.globalGatesClosed} of ${snapshot.globalGatesAvailable}</li>
+          </ul>
+        </div>`;
+  return `    <section class="section compact" id="research-2026-12-22" aria-labelledby="pairs-title">
+      <div class="card">
+        <div class="section-label"><time datetime="2026-12-22">22 December 2026</time> · PNP Labs research note, not an earned milestone</div>
+        <h2 id="pairs-title">What checking every pair can miss</h2>
+        <p>Can two systems look identical whenever we compare two readings, yet behave differently when we look at three? In a simplified model of a branching network, we found an example where they do. In one system, two readings determine the third. In the other, the third remains uncertain.</p>
+        <figure class="lights-example">
+          <figcaption>Imagine two panels with three lights each. On either panel, pick any two lights. The chance that both are on is one in four.</figcaption>
+          <div>
+            <p><strong>Panel A</strong>All eight on/off patterns are equally likely.<span>All three on: 1 in 8</span></p>
+            <p><strong>Panel B</strong>Four patterns are possible, each equally likely: all off or exactly two on.<span>All three on: never</span></p>
+          </div>
+        </figure>
+        <p>If the first two lights are on, the third must be off on Panel B. On Panel A it could go either way. The lights are an illustration: even perfect information about every pair can miss a rule linking all three.</p>
+        <h3>What we tested</h3>
+        <p>Since the <a href="#research-2026-12-16">16 December note</a>, we tested whether separate observations could all fit one explanation. We found cases where each check passed on its own, but the checks needed incompatible explanations. We also distinguished a prediction made before a new question arrives from one chosen after seeing it.</p>
+        <p>We compared small examples by computer and used Lean, a proof checker, to verify individual counting and probability arguments. Those checks cover specific statements under stated assumptions. They do not show that every possible algorithm faces the same limits.</p>
+        <h3>Why the automated run ended</h3>
+        <p>The AI assistant declined to continue work on a general solver, citing potential risks to cryptography. That decision ended this automated run. It tells us nothing about how close the project is to a solution. This is PNP Labs’ account, not a statement from OpenAI.</p>
+        <p><strong>Neither P = NP nor P ≠ NP has been established by this project.</strong> The <a href="status.html#proof-progress">formal tracker</a> measures the proposed route to P = NP. This work did not close a checkpoint on that route.</p>
+${snapshotHtml}
+      </div>
+    </section>
+    <section class="section compact" id="research-2026-12-16" aria-labelledby="research-title">
       <div class="card">
         <div class="section-label"><time datetime="2026-12-16">16 December 2026</time> · Research note, not an earned milestone</div>
         <h2 id="research-title">When a whole group of switches can act like one</h2>
@@ -562,14 +592,7 @@ function renderDecemberResearchNote(progress) {
         <p>That lets us do more than check a proposed answer. In the kind of network we studied, we can find a working set without trying every combination. We try removing one switch at a time. If a solution is still possible, we leave that switch out. If the network has a solution, the switches left at the end give us one.</p>
         <p><strong>Why this matters for P versus NP:</strong> A central question is whether every problem whose answers are easy to check is also easy to solve. Here the links work both ways, and no switch connects to itself. We have not shown how to handle every problem this way. Neither P = NP nor P ≠ NP follows from these results.</p>
         <p><a href="https://github.com/aisknab/pnplabs/blob/main/docs/research-2026-12-16.md">Read the argument, worked examples and limits</a> · <a href="status.html#proof-progress">See the formal proof tracker</a></p>
-        <div class="update-current-metrics"><strong>Formal record at the time of this note (M284, unchanged)</strong>
-          <ul>
-            <li>Formal artefact coverage: ${snapshot.formalArtefactCoverageEarnedRows} of ${snapshot.formalArtefactCoverageTotalRows} current scoped publication rows earned</li>
-            <li>Risk-weighted proof completion estimate: ${snapshot.riskWeightedProofCompletionPercent}%</li>
-            <li>Uncertainty range: ${snapshot.uncertaintyLowPercent}% to ${snapshot.uncertaintyHighPercent}%</li>
-            <li>Global gates closed: ${snapshot.globalGatesClosed} of ${snapshot.globalGatesAvailable}</li>
-          </ul>
-        </div>
+${snapshotHtml}
       </div>
     </section>`;
 }
@@ -580,7 +603,7 @@ function renderUpdatesHtml(model) {
   return `<!DOCTYPE html>\n<html lang="en-AU">\n<head>\n`
     + `  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n`
     + `  <title>PNP Labs | milestone updates</title>\n`
-    + `  <meta name="description" content="Plain-language updates for earned formal milestones and separately evidenced corrections.">\n`
+    + `  <meta name="description" content="PNP Labs research notes, machine-checked milestones and corrections. Read what each result establishes and what remains open.">\n`
     + `  <link rel="canonical" href="${BASE_URL}/updates.html">\n`
     + `  <link rel="alternate" type="application/atom+xml" title="PNP Labs milestone updates" href="${BASE_URL}/updates.xml">\n`
     + `  <meta name="theme-color" content="#080c14">\n`
@@ -596,13 +619,13 @@ function renderUpdatesHtml(model) {
     + `    <button class="menu-btn" data-menu type="button" aria-expanded="false" aria-controls="nav">Menu</button>\n`
     + `  </div></header>\n`
     + `  <main id="main">\n`
-    + `    <section class="page-hero updates-hero"><span class="eyebrow">Research journal</span><h1>Milestones and corrections</h1>\n`
-    + `      <p class="lede">Every update begins in everyday language and assumes no mathematics background. Open its technical details only when you want the exact Lean scope, theorem pins, and limits.</p><a class="jump-link" href="#history">Browse the archive ↓</a>\n`
+    + `    <section class="page-hero updates-hero"><span class="eyebrow">Research journal</span><h1>Research notes, milestones and corrections</h1>\n`
+    + `      <p class="lede">Research notes explain what we tried and where the evidence stops. The archive records formal milestones and corrections.</p><a class="jump-link" href="#history">Browse the archive ↓</a>\n`
     + `      <p class="small">Milestones first published in one batch share a publication timestamp. Each retains its original formal-history coordinate and progress snapshot; the cited source is the batch's reviewed proof snapshot. Corrections are labelled separately and do not count as earned milestones.</p>\n`
     + `      <details class="subscribe"><summary>Subscribe by RSS or Atom</summary><div class="feed-box" aria-labelledby="feed-heading"><div><strong id="feed-heading">Use an RSS or Atom reader</strong><p>Your reader checks this address for new milestones. No email address or PNP Labs account is needed.</p><code id="feed-url">https://pnplabs.com.au/updates.xml</code></div><button class="btn secondary" type="button" data-copy="#feed-url">Copy feed address</button></div>\n`
     + `      <div class="hero-actions"><a class="btn primary" href="updates.xml" type="application/atom+xml">Open the update feed</a><a class="btn secondary" href="status.html">View formal status</a></div></details>\n`
     + `    </section>\n`
-    + `${renderDecemberResearchNote(model.proofProgress)}\n`
+    + `${renderDecemberResearchNotes(model.proofProgress)}\n`
     + `    <details class="context-panel"><summary>See the current proof tracker</summary><section class="section compact proof-progress-section" aria-labelledby="proof-progress-heading">\n${renderProofProgressDashboard(model.proofProgress)}\n    </section></details>\n`
     + `    <section class="section compact" id="history" aria-label="Progress and milestone update history"><div class="faq-list">\n${renderProgressBaselineUpdate(model.proofProgress)}\n\n${articles}\n    </div></section>\n`
     + `  </main>\n`
