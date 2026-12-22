@@ -578,7 +578,7 @@ function renderDecemberResearchNotes(progress) {
         <p>Since the <a href="#research-2026-12-16">16 December note</a>, we tested whether separate observations could all fit one explanation. We found cases where each check passed on its own, but the checks needed incompatible explanations. We also distinguished a prediction made before a new question arrives from one chosen after seeing it.</p>
         <p>We compared small examples by computer and used Lean, a proof checker, to verify individual counting and probability arguments. Those checks cover specific statements under stated assumptions. They do not show that every possible algorithm faces the same limits.</p>
         <h3>Why the automated run ended</h3>
-        <p>The AI assistant declined to continue work on a general solver, citing potential risks to cryptography. That decision ended this automated run. It tells us nothing about how close the project is to a solution. This is PNP Labs’ account, not a statement from OpenAI.</p>
+        <p>OpenAI’s Codex assistant ended this automated run. It declined to continue work on a general solver under its safety rules, citing potential risks to cryptography. That decision tells us nothing about how close the project is to a solution. This is PNP Labs’ account of the session, not a statement from OpenAI.</p>
         <p><strong>Neither P = NP nor P ≠ NP has been established by this project.</strong> The <a href="status.html#proof-progress">formal tracker</a> measures the proposed route to P = NP. This work did not close a checkpoint on that route.</p>
 ${snapshotHtml}
       </div>

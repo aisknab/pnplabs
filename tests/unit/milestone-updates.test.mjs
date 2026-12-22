@@ -138,6 +138,8 @@ test("the 22 December account is a project report, not an endorsement or a proof
   assert.match(note, /PNP Labs research note, not an earned milestone/u);
   assert.match(note, /All three on: 1 in 8/u);
   assert.match(note, /All three on: never/u);
+  assert.match(note, /OpenAI’s Codex assistant ended this automated run/u);
+  assert.match(note, /under its safety rules, citing potential risks to cryptography/u);
   assert.match(note, /not a statement from OpenAI/u);
   assert.match(note, /nothing about how close the project is/u);
   assert.match(note, /Neither P = NP nor P ≠ NP has been established/u);
